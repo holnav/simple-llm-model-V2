@@ -1,0 +1,6 @@
+checkpoints/pretrain_best.pt filter=lfs diff=lfs merge=lfs -text
+checkpoints/sft_last.pt filter=lfs diff=lfs merge=lfs -text
+checkpoints/sft_best_backup.pt filter=lfs diff=lfs merge=lfs -text
+checkpoints/sft_best.pt filter=lfs diff=lfs merge=lfs -text
+checkpoints/pretrain_last.pt filter=lfs diff=lfs merge=lfs -text
+data/pretrain/wiki_ko.txt filter=lfs diff=lfs merge=lfs -text
