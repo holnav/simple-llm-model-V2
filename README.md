@@ -124,8 +124,11 @@ bot.reset()   # 대화 기록 초기화
 
 ## 데이터 출처 및 라이선스
 
-데이터와 학습된 가중치는 이 저장소에 포함하지 않음.
+- 코드: [MIT](LICENSE)
+- 데이터와 학습된 가중치: 코드와 라이선스가 다름. 파일별 라이선스, 출처, 변경한 내용은 [DATA_LICENSE.md](DATA_LICENSE.md) 참고.
 
-- [wikimedia/wikipedia](https://huggingface.co/datasets/wikimedia/wikipedia) (20231101.ko) — CC BY-SA 3.0 / GFDL
+사용한 데이터
+
+- [wikimedia/wikipedia](https://huggingface.co/datasets/wikimedia/wikipedia) (20231101.ko) — CC BY-SA / GFDL. 이 저장소의 가공본은 CC BY-SA 4.0으로 배포
 - [Smoked-Salmon-s/empathetic_dialogues_ko](https://huggingface.co/datasets/Smoked-Salmon-s/empathetic_dialogues_ko) — Apache 2.0 (GPT-4/3.5로 생성된 합성 데이터)
-- 기본 문답(`make_basic_data.py`) — 직접 작성
+- 기본 문답(`make_basic_data.py`) — 직접 작성, MIT
