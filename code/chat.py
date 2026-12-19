@@ -60,7 +60,7 @@ class ChatBot:
 def load_chatbot(ckpt_path=None, **kwargs):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     ckpt_path = ckpt_path or f"{C.CKPT_DIR}/sft_best.pt"
-    ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
+    ckpt = torch.load(ckpt_path, map_location=device, weights_only=True)
     model = GPT(GPTConfig(**ckpt["config"])).to(device)
     model.load_state_dict(ckpt["model"])
     model.eval()

@@ -176,13 +176,13 @@ def main():
     if a.resume:
         if not os.path.exists(last_path):
             raise FileNotFoundError(f"{last_path} 가 없습니다. --resume 없이 시작하세요.")
-        resume_ckpt = torch.load(last_path, map_location=device, weights_only=False)
+        resume_ckpt = torch.load(last_path, map_location=device, weights_only=True)
         cfg_dict = resume_ckpt["config"]
     elif a.mode == "sft" and not a.scratch:
         init_path = a.init or f"{C.CKPT_DIR}/pretrain_best.pt"
         if not os.path.exists(init_path):
             raise FileNotFoundError(f"{init_path} 가 없습니다. 먼저 pretrain 을 하거나 --scratch 를 쓰세요.")
-        init_ckpt = torch.load(init_path, map_location=device, weights_only=False)
+        init_ckpt = torch.load(init_path, map_location=device, weights_only=True)
         cfg_dict = init_ckpt["config"]
         print(f"사전학습 가중치 로드: {init_path} (step {init_ckpt['step']})")
     else:
