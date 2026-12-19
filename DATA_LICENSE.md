@@ -6,12 +6,11 @@
 
 | 파일 | 내용 | 라이선스 |
 |---|---|---|
-| `data/pretrain/wiki_ko.txt` | 한국어 위키백과 본문 | CC BY-SA 4.0 |
 | `data/sft/wiki_qa.jsonl` | 위키백과 첫 문장으로 만든 문답 6,000개 | CC BY-SA 4.0 |
+| `data/sft/wiki_qa_sources.tsv` | 위 문답 6,000개의 위키백과 문서 제목과 주소 | CC BY-SA 4.0 |
 | `data/sft/empathetic.jsonl` | 공감형 대화 26,660개 | Apache 2.0 |
 | `data/sft/chat_base.jsonl` | 공감형 대화 + 기본 문답 882개 | 공감형 대화는 Apache 2.0, 기본 문답은 MIT |
 | `data/sft/chat.jsonl` | `chat_base.jsonl` + `wiki_qa.jsonl` | 각 문답에 위의 원래 라이선스가 그대로 적용 |
-| `processed/pretrain_val.bin` | `wiki_ko.txt` 일부를 토큰화한 것 | CC BY-SA 4.0 |
 | `processed/sft_*.npy` | `chat.jsonl`을 토큰화한 것 | `chat.jsonl`과 같음 |
 | `tokenizer/`, `checkpoints/` | 위 데이터로 학습한 토크나이저와 모델 가중치 | CC BY-SA 4.0 |
 
@@ -26,8 +25,9 @@
 - 받은 곳: [wikimedia/wikipedia](https://huggingface.co/datasets/wikimedia/wikipedia) `20231101.ko`. 이 데이터셋에는 문서마다 제목(`title`)과 주소(`url`)가 들어 있습니다.
 - 원본 라이선스: CC BY-SA(데이터셋 페이지 표기 3.0, 2023년 6월 이후 위키백과 편집분은 4.0) 및 GFDL. 이 저장소의 가공본은 CC BY-SA 4.0으로 배포합니다.
 - 변경한 내용
-  - `wiki_ko.txt`: 본문을 줄 단위로 나누고 30자 미만인 줄을 뺐습니다. 문서 제목과 주소는 들어 있지 않습니다.
   - `wiki_qa.jsonl`: 문서의 첫 문장에서 괄호 안 내용을 지우고, 문서 제목으로 질문을 만들어 붙였습니다.
+- 문서별 출처: [`data/sft/wiki_qa_sources.tsv`](data/sft/wiki_qa_sources.tsv)에 `wiki_qa.jsonl`과 같은 순서로 적었습니다. `chat.jsonl`에 섞여 있는 위키 문답도 같은 문서에서 왔습니다. 주소는 문서 제목으로 만든 것이라, 그 뒤 이름이 바뀐 문서는 열리지 않을 수 있습니다.
+- 사전학습에 쓴 위키백과 본문(`wiki_ko.txt`)은 이 저장소에 들어 있지 않습니다. [README](README.md)의 "데이터 준비" 코드로 만들 수 있습니다.
 
 ### empathetic_dialogues_ko
 
